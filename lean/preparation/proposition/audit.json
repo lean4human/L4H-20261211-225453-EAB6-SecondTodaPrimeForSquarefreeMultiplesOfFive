@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The predecessor is at most four times a positive input. The range includes a prime equal to four times that input plus one.",
+      "clause": "toda-prime-membership",
+      "conclusion": "At every positive input in the target the resulting finite set contains exactly the Toda primes.",
+      "definitions": "Odd primality, divisibility by the predecessor and coprimality with the resulting quotient reproduce all the conditions in the source.",
+      "dependencies": "The filter uses standard predicates of primality, oddness, divisibility and natural-number coprimality.",
+      "hypotheses": "Each prime has a positive predecessor, and divisibility makes the natural-number quotient exact.",
+      "nonvacuity": "McKean lists three and eleven as the Toda primes of five, a positive input in the family.",
+      "quantifiers": "For each positive input in the target, the membership test considers all possible prime candidates.",
+      "scope_and_credit": "The definition is due to McKean in Definition One dot One. The target only evaluates the definition on positive inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A set with exactly two elements attains the inclusive lower bound stated in the question.",
+      "clause": "toda-prime-count",
+      "conclusion": "The count measures distinct odd primes passing the Toda tests and appears on the upper side of the lower bound.",
+      "definitions": "The source defines the count as the cardinality of the Toda prime set. Lean takes the cardinality of the filtered finite set.",
+      "dependencies": "The count depends on the exact membership predicate and on ordinary finite-set cardinality.",
+      "hypotheses": "The multiplier hypothesis ensures that the fivefold input is positive, where the finite filter is exhaustive.",
+      "nonvacuity": "The paper lists two Toda primes of five, which corresponds to the eligible multiplier one.",
+      "quantifiers": "At each input produced by the universal multiplier, there is one count of the qualifying primes.",
+      "scope_and_credit": "McKean defines the count on page one and applies it to this fivefold input on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplier one is included. Zero, even values, multiples of three or five and values with a prime square factor are excluded.",
+      "clause": "multiplier-hypotheses",
+      "conclusion": "Each multiplier meeting all four restrictions is used at its fivefold input in the lower-bound comparison.",
+      "definitions": "Positivity, oddness, squarefreeness and natural-number coprimality implement the conditions in the source.",
+      "dependencies": "The domain is positive in the surrounding first-section conjecture and theorem and in the lower-bound discussion on page five.",
+      "hypotheses": "The multiplier is positive, odd, squarefree and has greatest common divisor one with fifteen.",
+      "nonvacuity": "One meets every hypothesis, and the paper also gives the input belonging to the multiplier eleven.",
+      "quantifiers": "A single universal quantifier ranges over natural-number multipliers and the four hypotheses restrict its instances.",
+      "scope_and_credit": "The multiplier conditions come from McKean’s page-five paragraph and its positive-integer context on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s examples of five and fifty-five each attain equality. The comparison also permits counts greater than two.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The number two is at most the cardinality at five times the multiplier, preserving the inclusive lower bound.",
+      "definitions": "The count at the fivefold input is the cardinality of the finite set of primes meeting the Toda membership tests.",
+      "dependencies": "Conjecture One dot Four enters the deduction of the general lower bound. The target states the local obligation on its stated family.",
+      "hypotheses": "Each of the four stated restrictions is a premise under the universal quantifier.",
+      "nonvacuity": "The multiplier one supplies an admissible instance without needing to assume the existence of any larger multiplier.",
+      "quantifiers": "Every positive, odd, squarefree multiplier coprime to fifteen is covered by the same universal quantifier.",
+      "scope_and_credit": "Stephen McKean identifies this remaining subquestion at the end of Section Three, immediately after Corollary Three dot Three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c7e2864d1090c81f9643e7031c6cc45e04bc8f9e3f23812939745afdf5f02f5",
+  "repository": "lean4human/L4H-20261211-225453-EAB6-SecondTodaPrimeForSquarefreeMultiplesOfFive",
+  "reviewer_operation": "site-review-t32k_sd2smNVZTh8cG0FhrGbIWJNDczDtvYqaaimUHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the Toda-prime membership and count from Definition One dot One and the complete lower-bound question at the end of Section Three. Conjecture One dot Three and Theorem One dot Five give the positive-integer context. The Lean target preserves positivity, oddness, squarefreeness, coprimality with fifteen, the fivefold input and the inclusive lower bound. Predecessor divisibility bounds every possible prime candidate on positive inputs, making the filter exhaustive. Conjecture One dot Four enters the surrounding deduction of the general bound, while the target retains the local obligation as McKean states it.",
+  "source_digest": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642",
+  "target_id": "proposition"
+}
