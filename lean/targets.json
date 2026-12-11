@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225453-EAB6-SecondTodaPrimeForSquarefreeMultiplesOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Write $t(n)=|T(n)|$.\n\nDoes $t(5a)\\ge 2$ hold for every odd squarefree positive integer $a$ with $\\gcd(a,15)=1$?",
+          "title": "A second Toda prime for certain multiples of five",
+          "value": "Three is already a Toda prime for every input in this family. A second Toda prime in each case would complete McKean's general lower bound of two under Conjecture One dot Four."
+        },
+        "zh": {
+          "statement": "对整数 $n$，令 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的所有奇素数 $p$ 组成的集合，并记 $t(n)=|T(n)|$。\n\n对每个满足 $\\gcd(a,15)=1$ 的奇无平方因子正整数 $a$，是否都有 $t(5a)\\ge 2$？",
+          "title": "一类五的倍数是否都有第二个 Toda 素数",
+          "value": "三是这类整数共有的一个 Toda 素数。若每个整数都有第二个 Toda 素数，便可在猜想一点四的前提下得到 McKean 提出的普遍下界二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "The closing paragraph of Section Three on page five, immediately after Corollary Three dot Three. Definition One dot One is on page one.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean posed this subproblem while discussing how to sharpen the lower bound in his conditional theorem.",
+        "revision": "e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
+        "sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642"
+      },
+      "state": "preparing",
+      "target_digest": "aff4d62d7dcea2aa3dfb4fd7007e73d0392db859fb7ad8fd1d1c102251d496b5"
+    }
+  }
 }
