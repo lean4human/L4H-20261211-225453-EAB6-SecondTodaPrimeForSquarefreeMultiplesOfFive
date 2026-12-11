@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$.",
+      "id": "toda-prime-membership",
+      "lean_fragment": "let todaPrimes (n : ℕ) : Finset ℕ :=\n    (Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Write $t(n)=|T(n)|$.",
+      "id": "toda-prime-count",
+      "lean_fragment": "(todaPrimes (5 * a)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplier $a$ is a positive integer, is odd and squarefree, and is coprime to $15$.",
+      "id": "multiplier-hypotheses",
+      "lean_fragment": "∀ a : ℕ, 0 < a → Odd a → Squarefree a → Nat.Coprime a 15 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $t(5a)\\ge 2$ hold for every odd squarefree positive integer $a$ with $\\gcd(a,15)=1$?",
+      "id": "universal-lower-bound",
+      "lean_fragment": "∀ a : ℕ, 0 < a → Odd a → Squarefree a → Nat.Coprime a 15 →\n    2 ≤ (todaPrimes (5 * a)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
+  "reading": {
+    "en": {
+      "contribution": "This entry expresses McKean’s question as a universal lower bound at five times every positive, odd, squarefree multiplier coprime to fifteen. It counts the odd primes meeting the predecessor divisibility and coprimality conditions.",
+      "credit": "Stephen McKean posed this subquestion in the closing paragraph of Section Three of Toda primes, immediately after Corollary Three dot Three. He defines Toda primes and their count in Definition One dot One.",
+      "motivation": "Three is already a Toda prime for every input in this family. Finding a second in each case would supply the remaining step toward McKean’s general lower bound of two under Conjecture One dot Four.",
+      "statement": "For an integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Write $t(n)=|T(n)|$.\n\nDoes $t(5a)\\ge 2$ hold for every odd squarefree positive integer $a$ with $\\gcd(a,15)=1$?",
+      "title": "A second Toda prime for certain multiples of five"
+    },
+    "zh": {
+      "contribution": "本条将原问形式化为全称命题。乘数为与十五互素的奇无平方因子正整数，取其五倍，问所得 Toda 素数是否至少有两个。有限集按定义筛选符合前驱整除和商的互素条件的奇素数。",
+      "credit": "Stephen McKean 在《Toda primes》第五页第三节末段、推论三点三后提出这一子问。他在第一页定义一点一中引入 Toda 素数及其计数。",
+      "motivation": "三是这类输入共有的一个 Toda 素数。若每个输入都有第二个 Toda 素数，就能在猜想一点四的前提下补上推出普遍下界二的最后一步。",
+      "statement": "对整数 $n$，令 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的所有奇素数 $p$ 组成的集合，并记 $t(n)=|T(n)|$。\n\n对每个满足 $\\gcd(a,15)=1$ 的奇无平方因子正整数 $a$，是否都有 $t(5a)\\ge 2$？",
+      "title": "一类五的倍数是否都有第二个 Toda 素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225453-EAB6-SecondTodaPrimeForSquarefreeMultiplesOfFive",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded. The multiplier one is included and the paper gives the two Toda primes of five. The search range includes its largest possible prime candidate.",
+    "correspondence": {
+      "conclusion": "Each admissible fivefold input has at least two Toda primes, with equality included.",
+      "correspondence": "Natural numbers with explicit positivity model the multiplier. The finite range contains all dividing predecessors and the filter reproduces each defining predicate. Its cardinality is compared with two.",
+      "definitions": "Definition One dot One requires an odd prime whose predecessor divides four times the input and which is coprime to the resulting quotient. The count is the cardinality of the corresponding set.",
+      "hypotheses": "The multiplier is a positive, odd, squarefree integer coprime to fifteen. The surrounding lower-bound discussion gives the positive-integer domain.",
+      "reviewer": "site-review-t32k_sd2smNVZTh8cG0FhrGbIWJNDczDtvYqaaimUHA",
+      "scope": "The target covers the separately stated page-five question. Conjecture One dot Four is the premise of the surrounding reduction. The page-eight question with a changed Bernoulli denominator has its own scope.",
+      "source_statement": "The closing paragraph of Section Three asks for at least two Toda primes at five times every odd squarefree multiplier coprime to fifteen, in a discussion of lower bounds for positive inputs."
+    },
+    "dependencies": "The statement depends on the defining predicates on natural numbers and the count of a finite set. The conjectural premise is used by the surrounding deduction of a general lower bound.",
+    "domains": "The source definition allows integer inputs. The proposition evaluates it only at positive inputs produced by its positive multipliers, and prime candidates are positive.",
+    "nonvacuity": "The multiplier one is admissible. The paper also lists the Toda set at fifty-five, obtained from the admissible multiplier eleven.",
+    "preparer": "site-publication-e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
+    "reviewer": "site-review-t32k_sd2smNVZTh8cG0FhrGbIWJNDczDtvYqaaimUHA",
+    "source_sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642",
+    "target_digest": "aff4d62d7dcea2aa3dfb4fd7007e73d0392db859fb7ad8fd1d1c102251d496b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "The closing paragraph of Section Three on page five, immediately after Corollary Three dot Three. Definition One dot One is on page one.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean posed this subproblem while discussing how to sharpen the lower bound in his conditional theorem.",
+    "revision": "e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
+    "sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642"
+  },
+  "source_digest": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642",
+  "sources": {
+    "README.md": {
+      "sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let todaPrimes (n : ℕ) : Finset ℕ :=\n    (Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))\n  ∀ a : ℕ, 0 < a → Odd a → Squarefree a → Nat.Coprime a 15 →\n    2 ≤ (todaPrimes (5 * a)).card\n",
+    "state": "preparing",
+    "target_digest": "aff4d62d7dcea2aa3dfb4fd7007e73d0392db859fb7ad8fd1d1c102251d496b5"
+  },
+  "target_id": "proposition"
+}
