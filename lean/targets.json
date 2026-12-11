@@ -24,6 +24,30 @@
           "value": "三是这类整数共有的一个 Toda 素数。若每个整数都有第二个 Toda 素数，便可在猜想一点四的前提下得到 McKean 提出的普遍下界二。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded. The multiplier one is included and the paper gives the two Toda primes of five. The search range includes its largest possible prime candidate.",
+        "correspondence": {
+          "conclusion": "Each admissible fivefold input has at least two Toda primes, with equality included.",
+          "correspondence": "Natural numbers with explicit positivity model the multiplier. The finite range contains all dividing predecessors and the filter reproduces each defining predicate. Its cardinality is compared with two.",
+          "definitions": "Definition One dot One requires an odd prime whose predecessor divides four times the input and which is coprime to the resulting quotient. The count is the cardinality of the corresponding set.",
+          "hypotheses": "The multiplier is a positive, odd, squarefree integer coprime to fifteen. The surrounding lower-bound discussion gives the positive-integer domain.",
+          "reviewer": "site-review-t32k_sd2smNVZTh8cG0FhrGbIWJNDczDtvYqaaimUHA",
+          "scope": "The target covers the separately stated page-five question. Conjecture One dot Four is the premise of the surrounding reduction. The page-eight question with a changed Bernoulli denominator has its own scope.",
+          "source_statement": "The closing paragraph of Section Three asks for at least two Toda primes at five times every odd squarefree multiplier coprime to fifteen, in a discussion of lower bounds for positive inputs."
+        },
+        "dependencies": "The statement depends on the defining predicates on natural numbers and the count of a finite set. The conjectural premise is used by the surrounding deduction of a general lower bound.",
+        "domains": "The source definition allows integer inputs. The proposition evaluates it only at positive inputs produced by its positive multipliers, and prime candidates are positive.",
+        "evidence": {
+          "audit_sha256": "4828caaa7676ad33baea451a6a607cbbeb3bdb64b8542711615b1ccf8eb79d28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c7e2864d1090c81f9643e7031c6cc45e04bc8f9e3f23812939745afdf5f02f5"
+        },
+        "nonvacuity": "The multiplier one is admissible. The paper also lists the Toda set at fifty-five, obtained from the admissible multiplier eleven.",
+        "preparer": "site-publication-e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
+        "reviewer": "site-review-t32k_sd2smNVZTh8cG0FhrGbIWJNDczDtvYqaaimUHA",
+        "source_sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642",
+        "target_digest": "aff4d62d7dcea2aa3dfb4fd7007e73d0392db859fb7ad8fd1d1c102251d496b5"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "e2a3c4d7085ed8f9883b44d8f944aac54c01ed5e",
         "sha256": "8391fd32d65614eadc2793829f3fca4044c28a674f1365830d3bd1aba8d8e642"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aff4d62d7dcea2aa3dfb4fd7007e73d0392db859fb7ad8fd1d1c102251d496b5"
     }
   }
